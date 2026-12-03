@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "files": {
+    "verible_release/linux-static-arm64.tar.gz": {
+      "url": "https://github.com/chipsalliance/verible/releases/download/v0.0-3969-g6a70680a/verible-v0.0-3969-g6a70680a-linux-static-arm64.tar.gz",
+      "sha256": "4726c027e4768471a5e3258c816b5a5ff97a151a6a439b0a33306151be33f9cc",
+      "bytes": 14839792,
+      "source": "github:chipsalliance/verible",
+      "extracted": {
+        "verible-v0.0-3969-g6a70680a/bin/verible-patch-tool": "00d8d3ef5d7103c96ae34373779a61d0e98347135764830cefef16fc5ceaa8ff",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-diff": "9c196f2752b6c4d9797ab38de2265c84e9e3220e26d6ca274fb4b8fcd2c31a26",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-format": "6915e6999f0cfeb63f38eace67831114401bd24e67fba5727b547570302b023e",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-kythe-extractor": "17b4463568bae72910c0f8ab5f7f4817854b3d2747acd1439f625aa121f1dbf2",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-kythe-kzip-writer": "bb79dcfa0975d67d4f3a53642eb0b34dfa63851272e28ce3646b95f1dd65bfe3",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-lint": "7c2ae9f35968b583344abadd622221d6b155261f19daa1bc5f1762d58db8b34d",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-ls": "3780198accabc2a5bd480bb63b09d48b84ae80e04e76a5e1108a1721a83bcbed",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-obfuscate": "e38a7f257c2eaf6a424ed6a289ba3e90a30c7ab30f73a2228c7ec72bc7ccd31a",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-preprocessor": "5ee38123c5d8281a7d17b6da9576c5f4907f7fb20316eaa9d1bb919f7530dcf9",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-project": "30bc86c6d21a9f77adc924bb1cad8b66a66d7efacd1334ff3075527559dea238",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-syntax": "ac172db46171a1846269e22c0685e0070601026b382c9853c244270cc57c0b98"
+      }
+    },
+    "verible_release/linux-static-x86_64.tar.gz": {
+      "url": "https://github.com/chipsalliance/verible/releases/download/v0.0-3969-g6a70680a/verible-v0.0-3969-g6a70680a-linux-static-x86_64.tar.gz",
+      "sha256": "3bbc2ea15ed368a257dfc70430dcf84998a26bc46ce7a0b7d5d0fa6c586d0429",
+      "bytes": 16187607,
+      "source": "github:chipsalliance/verible",
+      "extracted": {
+        "verible-v0.0-3969-g6a70680a/bin/verible-patch-tool": "ce5574e1818d003d47f09c872f000f3b390d03f5550d5e34b3fd1d09c24c948e",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-diff": "5bf725997ac8008583049671a5c7517024af0410f229f22af90b84fdbfbf354a",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-format": "3dc6240bfa85ba3c948d8c8a2629e519cd9c351ddc5ade35cb0e4fc44fd289c7",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-kythe-extractor": "db98b5495db27d4c1e139d493329b50ee2a6fa5358f34d736372244faac5d2e0",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-kythe-kzip-writer": "49563bf1e9c2d5fb96c54045331ec0d3060ba97b10107a394e8da9fdc5f7df12",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-lint": "ba1e1b61dbe0e62ce0319d89cc50d3f93e96002c12ac451141d57e3cbd5874eb",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-ls": "5e2a332480fad7d5c15a87110408ba8f1db03b3506bab70b3b7fb6207bada8d8",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-obfuscate": "96cb121d2c7d829d27f3627372ac219b203d4285da07764fe5d2f0c8f50e5c83",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-preprocessor": "9f476e90364c0cbe10239aa1b2d63eab62aa96122fe1165516ae1f5134e11c4d",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-project": "c6ba9442fdc5d56c238f52f36950b52be39904aa7fbda8613e41b97caa251815",
+        "verible-v0.0-3969-g6a70680a/bin/verible-verilog-syntax": "fbd12f083d7581c0261e6edc25fd99dfc5853f5444d904573cd4d79b9b0cbee1"
+      }
+    },
+    "verible_release/macOS.tar.gz": {
+      "url": "https://github.com/chipsalliance/verible/releases/download/v0.0-3969-g6a70680a/verible-v0.0-3969-g6a70680a-macOS.tar.gz",
+      "sha256": "a9c007435d814f945da2a026d50e9c6f30e051a5ae8bf7b5a6eb6310fcfb9574",
+      "bytes": 10431086,
+      "source": "github:chipsalliance/verible",
+      "extracted": {
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-patch-tool": "2898175e1fe64f82661163239eba5295c4f5dab207d6ad3f77c8406c1da3c3d4",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-diff": "cbf8835646624d3f1d6112b4ecbdc9e62475dfaa6df46cd731b0766dd2cce05a",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-format": "20be66342a740a7904d6b1ac2b0ab6bed199c399565e97c6d709b2da8d641f8c",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-kythe-extractor": "38ba4a30e928e6a3e117a6c06fecede0ed21c46f5b581d8a7e1bb8d214f0910a",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-kythe-kzip-writer": "4f3f5a031e02708ced5e54417df6513dbaac62c57dd471a443cf5c37f50a390f",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-lint": "29ab848456692c206786b57ea25b18317f0a7666ceefa2c723566f6c38c6539c",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-ls": "44efcdeae6c37966d81806b98ed1d47b7d195af86e9dbde933033483d1309747",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-obfuscate": "021cf8982e08f1e6578513d1e4912535421fc704a2f9096e010453fe61352d9b",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-preprocessor": "c489e054bf0a87a0fa5e4dee2fb0c9c043b2017cf8dcb25cd7131e224d036cfd",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-project": "c342d6cf3d75f444ef022c106f13a80c4ba88ff612db63e9f3615d44876fac2e",
+        "verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-syntax": "f11820a3fafb135e1c5388daeac1040b800b9c8529e3712d5778fdbc5dc99043"
+      }
+    },
+    "verible_release/win64.zip": {
+      "url": "https://github.com/chipsalliance/verible/releases/download/v0.0-3969-g6a70680a/verible-v0.0-3969-g6a70680a-win64.zip",
+      "sha256": "0100facf5f6183fbe44f87267cfbbc190561c2ffb80a972523d22aa4fbe54398",
+      "bytes": 6628328,
+      "source": "github:chipsalliance/verible",
+      "extracted": {
+        "verible-v0.0-3969-g6a70680a-win64/verible-patch-tool.exe": "677c38a9e33911148c5fb6b6f1e5fea053d910cb5294a96ff16a852665f1f6ec",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-diff.exe": "e3845e1b4530d2d8cc73da83a2cbf4d900b49a70eb5bbc97a749e48aacf6ec94",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-format.exe": "2a407b979a3ad0cf1d7abb3e8f1a9b79e8ea2cf4a165c269642c82678916af1f",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-kythe-extractor.exe": "58f79d2035c14c750ba6e9ca0fddae66eb317b8e9cb30ba8ca9151b9b0f1302d",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-kythe-kzip-writer.exe": "9e09ea6e3510a835c85a3656408bc3d45f17abf1edcc8b9f39bb98b30f8f9abf",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-lint.exe": "26960384dda0b08bd98f555b8d6e15bbc3109379fd98d4bce8ca111b7ca22b09",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-ls.exe": "9c9c9b0e6ef1fb7ec40fba32c3530bf90cb922bd8af38bb940ad306851cfca66",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-obfuscate.exe": "1a5ef9774969ffaa903211e2eaa7a414052453230a5b0990fbccded08db9b43a",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-preprocessor.exe": "c4bd4ecbe6818d23b420a3fc43b1f5399b5b2e61a3b696ea9ee76044898cfac4",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-project.exe": "57e3acf987ef21b43f3dd52683bba91575cdddb8c74515b439047ed9a1e2998c",
+        "verible-v0.0-3969-g6a70680a-win64/verible-verilog-syntax.exe": "24e3169be135f272ba3a197b5b023087d430d2682063074f97cf012b70afab26"
+      }
+    }
+  }
+}

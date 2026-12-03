@@ -15,7 +15,7 @@
         "verible-v0.0-3969-g6a70680a-linux-static-arm64.tar.gz": "verible_release/linux-static-arm64.tar.gz/verible-v0.0-3969-g6a70680a/bin/verible-verilog-format",
         "verible-v0.0-3969-g6a70680a-linux-static-x86_64.tar.gz": "verible_release/linux-static-x86_64.tar.gz/verible-v0.0-3969-g6a70680a/bin/verible-verilog-format",
         "verible-v0.0-3969-g6a70680a-macOS.tar.gz": "verible_release/macOS.tar.gz/verible-v0.0-3969-g6a70680a-macOS/bin/verible-verilog-format",
-        "verible-v0.0-3969-g6a70680a-win64.zip": "verible_release\\win64.zip\\verible-v0.0-3969-g6a70680a-win64\\bin\\verible-verilog-format.exe",
+        "verible-v0.0-3969-g6a70680a-win64.zip": "verible_release/win64.zip/verible-v0.0-3969-g6a70680a-win64/verible-verilog-format.exe",
         "CentOS-6-archived": "archived/CentOS-6.10-Final-x86_64/verible-v0.0-520-g650c6cc/bin/verible-verilog-format",
         "CentOS-8-archived": "archived/CentOS-8.2.2004-Core-x86_64/verible-v0.0-520-g650c6cc/bin/verible-verilog-format",
         "Ubuntu-14-archived": "archived/Ubuntu-14.04-trusty-x86_64/verible-v0.0-520-g650c6cc/bin/verible-verilog-format",
