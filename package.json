@@ -87,17 +87,16 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
-    "lint": "eslint src --ext ts",
-    "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
-    "verible:update": "rds vendor update && node scripts/update-verible-info.mjs",
+    "vscode:prepublish": "npm run development:extension:build",
+    "development:extension:build": "tsc -p ./",
+    "development:extension:serve": "tsc -watch -p ./",
+    "development:extension:check:lint": "eslint src --ext ts",
+    "production:extension:package": "rds vscode package",
+    "production:extension:publish": "rds vscode publish",
+    "production:extension:publish:marketplace": "rds vscode publish --registry marketplace",
+    "production:extension:publish:openvsx": "rds vscode publish --registry openvsx",
     "verible:install": "rds vendor install",
-    "package": "rds vscode package",
-    "publish:marketplace": "rds vscode publish --registry marketplace",
-    "publish:openvsx": "rds vscode publish --registry openvsx",
-    "publish": "rds vscode publish"
+    "verible:update": "rds vendor update && node scripts/update-verible-info.mjs"
   },
   "devDependencies": {
     "@types/glob": "^7.1.1",
