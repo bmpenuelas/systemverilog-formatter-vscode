@@ -1,7 +1,7 @@
 import * as assert from "assert";
-import { mkdtemp, mkdir, writeFile, rm } from "fs/promises";
+import { mkdtemp, mkdir, writeFile, rm, symlink, unlink } from "fs/promises";
 import { tmpdir } from "os";
-import { join } from "path";
+import { dirname, join, resolve } from "path";
 import { changedLines, minimalEdits, selectionLines } from "../../edits";
 import { automaticBuild, expandFlagFiles, mergeLineRanges, parseArguments, styleArguments, macBuild } from "../../formatter";
 import { Cancellation, ProcessError, runProcess } from "../../process";
@@ -110,5 +110,43 @@ suite("Formatter core", () => {
       assert.deepStrictEqual(await gitChangedLines(file, "module m;\n  wire b;\nendmodule\n", 5000), [[2, 2]]);
       assert.strictEqual(await run(["status", "--porcelain"]), "");
     } finally { await rm(dir, { recursive: true, force: true }); }
+  });
+
+  test("Git changed lines resolves a repository opened through a directory alias", async function () {
+    const base = await mkdtemp(join(tmpdir(), "svfmt-git-alias-"));
+    const repo = join(base, "physical repository");
+    const alias = join(base, "linked repository");
+    let linked = false;
+    try {
+      await mkdir(repo);
+      try {
+        await symlink(repo, alias, process.platform === "win32" ? "junction" : "dir");
+        linked = true;
+      } catch (error) {
+        // Some Windows sandboxes disallow creation of reparse points. The
+        // ordinary runner-temp-path regression still runs on those hosts.
+        if (process.platform === "win32" && ["EPERM", "EACCES"].includes((error as NodeJS.ErrnoException).code ?? "")) {
+          this.skip();
+        }
+        throw error;
+      }
+      const run = async (args: string[]) => {
+        const result = await runProcess("git", args, { cwd: repo, timeoutMs: 5000 });
+        assert.strictEqual(result.code, 0, result.stderr);
+      };
+      await run(["init", "-q"]);
+      await mkdir(join(repo, "nested files"));
+      await writeFile(join(repo, "nested files", "example.sv"), "module m;\n  wire a;\nendmodule\n");
+      await run(["add", "--", "nested files/example.sv"]);
+      await run(["-c", "user.name=Formatter Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+        "commit", "-qm", "test fixture"]);
+      assert.deepStrictEqual(await gitChangedLines(join(alias, "nested files", "example.sv"),
+        "module m;\n  wire b;\nendmodule\n", 5000), [[2, 2]]);
+    } finally {
+      if (linked) { await unlink(alias); }
+      // Remove only the test-owned temporary directory, never the alias target.
+      assert.strictEqual(dirname(resolve(base)), resolve(tmpdir()));
+      await rm(base, { recursive: true, force: true });
+    }
   });
 });
