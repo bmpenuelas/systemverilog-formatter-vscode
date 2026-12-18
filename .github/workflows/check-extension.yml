@@ -1,0 +1,40 @@
+name: Check extension
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run verible:install
+      - run: npm run development:extension:build
+      - run: npm run development:extension:check:lint
+      - run: npm run development:extension:check:test:unit
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a npm run development:extension:check:test:integration
+      - if: runner.os != 'Linux'
+        run: npm run development:extension:check:test:integration
+      - if: runner.os == 'Windows'
+        run: npm run development:extension:check:test:compatibility
+      - run: npm run production:extension:package
+      - run: npm run production:extension:package:check
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a npm run production:extension:package:check:installed
+      - if: runner.os != 'Linux'
+        run: npm run production:extension:package:check:installed

@@ -1,23 +1,22 @@
-import * as path from 'path';
+import { resolve } from "path";
+import { runTests } from "@vscode/test-electron";
 
-import { runTests } from 'vscode-test';
-
+// Keep testing the advertised API floor independently from the current Mocha
+// runner, whose own Node version requirement is newer than VS Code 1.65.
 async function main() {
-	try {
-		// The folder containing the Extension Manifest package.json
-		// Passed to `--extensionDevelopmentPath`
-		const extensionDevelopmentPath = path.resolve(__dirname, '../../');
-
-		// The path to test runner
-		// Passed to --extensionTestsPath
-		const extensionTestsPath = path.resolve(__dirname, './suite/index');
-
-		// Download VS Code, unzip it and run the integration test
-		await runTests({ extensionDevelopmentPath, extensionTestsPath });
-	} catch (err) {
-		console.error('Failed to run tests');
-		process.exit(1);
-	}
+  const extensionDevelopmentPath = resolve(__dirname, "../..");
+  await runTests({
+    version: "1.65.2",
+    extensionDevelopmentPath,
+    extensionTestsPath: resolve(__dirname, "compatibility"),
+    launchArgs: [
+      "--disable-extensions", "--skip-welcome", "--skip-release-notes",
+      `--user-data-dir=${resolve(extensionDevelopmentPath, ".vscode-test/compatibility-user-data")}`,
+      `--extensions-dir=${resolve(extensionDevelopmentPath, ".vscode-test/compatibility-extensions")}`,
+    ],
+  });
 }
-
-main();
+void main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

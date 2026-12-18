@@ -1,81 +1,133 @@
-# SystemVerilog and Verilog Formatter for VSCode
+# SystemVerilog and Verilog Formatter for VS Code
 
-### Beautify SystemVerilog and Verilog code in VSCode through [google/Verible](https://github.com/google/verible)
-
-**NEW:** Now working in Windows, Ubuntu, CentOS and more!
-
-**WARNING!** This extension will **only** work out of the box for the supported pre-built **OSs** detailed below. For other OSs you might need to build Verible yourself and have it in your PATH.
+Format SystemVerilog and Verilog in VS Code with [Verible](https://github.com/chipsalliance/verible). It works offline and includes native formatter binaries, so no separate installation is required on supported platforms.
 
 ![](media/demo_0.gif)
 
-### Installation
+## Installation
 
-To install _SystemVerilog and Verilog Formatter_, search it in the Extensions tab inside VSCode, or [install it from the Marketplace](https://marketplace.visualstudio.com/items?itemName=bmpenuelas.systemverilog-formatter-vscode).
+Install **SystemVerilog and Verilog Formatter** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=bmpenuelas.systemverilog-formatter-vscode) or [Open VSX](https://open-vsx.org/extension/bmpenuelas/systemverilog-formatter-vscode). You can also build the extension from source and install its VSIX.
 
-Alternatively, you can also clone this repository and build the sources yourself, then install it from VSIX.
+## Bundled Verible builds
 
-### OS Support
+| Build setting | Platform | Version | Upstream release |
+| --- | --- | --- | --- |
+| `win64` | Windows x64 | `v0.0-4318-g18044dc8` | [2026-12-10](https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8) |
+| `linux-static-x86_64` | Linux x86_64 | `v0.0-4318-g18044dc8` | 2026-12-10 |
+| `linux-static-arm64` | Linux ARM64 | `v0.0-4318-g18044dc8` | 2026-12-10 |
+| `macOS` | macOS Apple Silicon 26.5+ | `v0.0-4318-g18044dc8` | 2026-12-10 |
+| `macOS-legacy` | macOS Apple Silicon 14.5–26.4 | `v0.0-3969-g6a70680a` | [2025-04-22](https://github.com/chipsalliance/verible/releases/tag/v0.0-3969-g6a70680a) |
+| `macOS-intel` | macOS Intel x86_64 13.1+ | `v0.0-3862-g936dfb1d` | [2024-12-02](https://github.com/chipsalliance/verible/releases/tag/v0.0-3862-g936dfb1d) |
+| `CentOS-6-archived` | CentOS 6.10 x86_64 | `v0.0-520-g650c6cc` | [2020-08-06](https://github.com/chipsalliance/verible/releases/tag/v0.0-520-g650c6cc) |
+| `CentOS-8-archived` | CentOS 8.2 x86_64 | `v0.0-520-g650c6cc` | 2020-08-06 |
+| `Ubuntu-14-archived` | Ubuntu 14.04 x86_64 | `v0.0-520-g650c6cc` | 2020-08-06 |
+| `Ubuntu-19-archived` | Ubuntu 19.10 x86_64 | `v0.0-520-g650c6cc` | 2020-08-06 |
 
-Verible binaries are **released for most OSs and versions**. If your OS or distro is not listed below, you can give it a try with the one that is most similar to yours. Otherwise, you can build Verible for your OS and use that binary by selecting build "none".
+The default empty `systemverilogFormatter.veribleBuild` value selects the native build automatically, including the compatible macOS version and architecture. The original four archived Linux builds remain selectable; they have limited support and may not recognize newer SystemVerilog constructs or flags.
 
-- Windows 64bits
-- MacOS
-- Linux static arm64
-- Linux static x86_64
+Existing users can keep their settings and keyboard shortcuts. Historical distribution names (such as `Ubuntu-19.10-eoan-x86_64`) remain accepted as aliases for the corresponding archived build.
 
-The following builds are provided from an archived version because they are not included in the latest official builds. These are provided to make this formatter compatible with as many systems as possible, but note that support might be limited.
+Set `veribleBuild` to an entry above to select it explicitly. On macOS, the existing `macOS` value also selects the compatible build for the extension host, including Intel Macs. The Intel build is the verified official upstream Intel release from December 2024. For other platforms or older macOS versions, supply a compatible Verible executable yourself:
 
-- CentOS-6.10-Final-x86_64
-- CentOS-8.2.2004-Core-x86_64
-- Ubuntu-14.04-trusty-x86_64
-- Ubuntu-19.10-eoan-x86_64
-
-➡️Select which binary you want to use by setting `systemverilogFormatter.veribleBuild` in the Settings dropdown or in your `settings.json` as:
-
-```
-{
-  "systemverilogFormatter.veribleBuild": "Ubuntu-19.10-eoan-x86_64"
-}
-```
-
-By default it will use `win64` in Windows systems, and `macOS` for Mac. In Linux systems it will try to find whether it's ARM (and use `linux-static-arm64`) or x86 (and use `linux-static-x86_64`).
-
-You can use this extension with **any OS not listed above** but in that case **you need to provide your own build of Verible** and make it accessible in your PATH. Then select `"none"` in the _veribleBuild_ dropdown in Settings, or add this to your `settings.json`:
-
-```
+```json
 {
   "systemverilogFormatter.veribleBuild": "none"
 }
 ```
 
-### Commands
+This searches for `verible-verilog-format` on PATH. An explicit `executablePath` takes precedence over `veribleBuild`:
 
-#### Native formatting:
-
-This extension integrates with VSCode formatting, so you can use the built-in `Format Document`, format-on-save... and any linked functionality.
-
-#### Format document
-
-You can use the `SystemVerilog Formatter - Format this file` command from the command palette to apply formatting to the whole current document; or assign a Keyboard Shortcut to `systemverilog-formatter-vscode.formatDocument`
-
-#### Format selection
-
-You can select a portion of the file and use the `SystemVerilog Formatter - Format selection` command from the command palette to apply formatting to just that section of the document; or assign a Keyboard Shortcut to `systemverilog-formatter-vscode.formatSelection`
-
-### Configuration
-
-The behavior of the formatter can be customized with additional command-line arguments. You can find a complete list of the supported arguments [here](https://chipsalliance.github.io/verible/verilog_format.html).
-
-Add the arguments that you desire to customize in `systemverilogFormatter.commandLineArguments`. By default no additional arguments are added and default values are used.
-
-Example of custom values:
-
-```
+```json
 {
-  "systemverilogFormatter.commandLineArguments": "--column_limit 80 --indentation_spaces 4"
+  "systemverilogFormatter.executablePath": "tools/verible/bin/verible-verilog-format"
 }
 ```
 
-### License
+Paths can be absolute or relative to the document's workspace folder (or the file directory when no folder is open). In a remote workspace, ensure the executable is available to the remote extension host.
 
-This extension is released under **MIT** license. The Verible binaries are fetched from [github.com/google/verible/releases](https://github.com/google/verible/releases), Verible being licensed under **Apache-2.0** license.
+## Formatting
+
+The extension supports VS Code's built-in **Format Document**, **Format Selection**, and format-on-save. Select this extension as your default formatter for both language modes:
+
+```json
+{
+  "[systemverilog]": {
+    "editor.defaultFormatter": "bmpenuelas.systemverilog-formatter-vscode",
+    "editor.formatOnSave": true
+  },
+  "[verilog]": {
+    "editor.defaultFormatter": "bmpenuelas.systemverilog-formatter-vscode"
+  }
+}
+```
+
+The existing command-palette commands are also available:
+
+- **SystemVerilog Formatter - Format this file**
+- **SystemVerilog Formatter - Format selection** (supports multiple selections)
+- **SystemVerilog Formatter - Format changed lines** — formats added/modified lines in the current buffer relative to Git HEAD, including unsaved edits. Deleted-only changes are skipped; new files are treated as entirely new. The command does not stage or write files. Verible can skip an alignment block when formatting just part of it.
+- **SystemVerilog Formatter - Show formatter info** — shows the resolved executable, version, effective style arguments, project flag file, working directory and timeout in the Output panel.
+
+Formatting uses the current buffer rather than the file on disk. It preserves the document's line endings and leaves the document unchanged on errors or cancellation.
+
+## Configuration
+
+Verible's style can be customized with [formatter arguments](https://chipsalliance.github.io/verible/verilog_format.html). The original argument string is still supported; you can also supply an array of individual arguments to avoid quoting issues:
+
+```json
+{
+  "systemverilogFormatter.commandLineArguments": [
+    "--column_limit=80",
+    "--indentation_spaces=4"
+  ],
+  "systemverilogFormatter.timeoutMs": 10000
+}
+```
+
+Or share a project style file. Create `.verible-format.flags` at the root of your workspace:
+
+```text
+--column_limit=100
+--indentation_spaces=2
+--named_port_alignment=align
+```
+
+Then set:
+
+```json
+{
+  "systemverilogFormatter.flagFile": ".verible-format.flags"
+}
+```
+
+A flag file uses one style flag per line, optionally with `#` comment lines, and can be shared with the Verible CLI using `--flagfile`. Explicit `commandLineArguments` are applied afterward. The extension manages input, output, error checking, and line selection, so process-control flags such as `--inplace` and `--lines` are not accepted as style flags. No shell substitution or expansion is performed.
+
+The original space-separated argument string (for example `"--column_limit 80 --indentation_spaces 4"`) still works. If an executable was previously located only by a custom shell, set its explicit `executablePath` instead. Newer Verible releases can produce different whitespace from earlier versions even when settings are unchanged.
+
+In Restricted Mode, only bundled formatters with default style settings run. A user-selected bundled legacy version is still allowed. Custom executables, PATH lookup, flag files, additional arguments, and Git formatting require Workspace Trust.
+
+## Development
+
+Use Node.js 24 and `tar` on PATH for development and packaging. From a clean checkout:
+
+```sh
+npm ci
+npm run verible:install
+npm run development:extension:build
+npm run development:extension:check:lint
+npm run development:extension:check:test
+npm run development:extension:check:test:compatibility
+npm run production:extension:package
+npm run production:extension:package:check
+npm run production:extension:package:check:installed
+```
+
+The main test suite includes unit/native binary checks and VS Code integration tests. The separate compatibility smoke test uses VS Code 1.65.2, matching the existing minimum supported API version. The package check inspects and smoke-tests the produced VSIX; the installed check installs the actual VSIX in an isolated VS Code profile and exercises its formatting and configuration.
+
+To update Verible, change the pinned release in `reusable-dev-scripts.config.mjs`, run `npm run verible:update`, and review the vendor lockfile, release metadata and test results. Confirm platform architecture and minimum OS compatibility before replacing a bundle. The four archived Linux downloads are pinned too; the installer extracts only their formatter and license files without unpacking obsolete symlink aliases.
+
+The universal VSIX contains only the unchanged official formatter binaries, their license notices and the extension's runtime files. The other Verible tools and demo media are not shipped; the demo remains available in this repository.
+
+## License
+
+This extension is released under the **MIT** license. Verible is licensed under **Apache-2.0**; its binaries are obtained from the [CHIPS Alliance releases](https://github.com/chipsalliance/verible/releases). The upstream [current license and notices](licenses/verible/LICENSE) and [2020 license](licenses/verible/LICENSE-2020) are shipped with the extension, alongside the notices from the four historical Linux archives.

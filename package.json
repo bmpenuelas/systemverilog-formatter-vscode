@@ -3,7 +3,7 @@
   "displayName": "SystemVerilog and Verilog Formatter",
   "description": "Beautify SystemVerilog and Verilog code in VSCode through Verible",
   "icon": "img/logo.png",
-  "version": "3.4.1",
+  "version": "3.5.0",
   "publisher": "bmpenuelas",
   "license": "MIT",
   "repository": {
@@ -20,7 +20,9 @@
     "onLanguage:systemverilog",
     "onLanguage:verilog",
     "onCommand:systemverilog-formatter-vscode.formatDocument",
-    "onCommand:systemverilog-formatter-vscode.formatSelection"
+    "onCommand:systemverilog-formatter-vscode.formatSelection",
+    "onCommand:systemverilog-formatter-vscode.formatChangedLines",
+    "onCommand:systemverilog-formatter-vscode.showFormatterInfo"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -56,32 +58,93 @@
       {
         "command": "systemverilog-formatter-vscode.formatSelection",
         "title": "SystemVerilog Formatter - Format selection"
+      },
+      {
+        "command": "systemverilog-formatter-vscode.formatChangedLines",
+        "title": "SystemVerilog Formatter - Format changed lines"
+      },
+      {
+        "command": "systemverilog-formatter-vscode.showFormatterInfo",
+        "title": "SystemVerilog Formatter - Show formatter info"
       }
     ],
     "configuration": {
-      "type": "str",
+      "type": "object",
       "title": "SystemVerilog Formatter",
       "properties": {
         "systemverilogFormatter.veribleBuild": {
           "type": "string",
-          "description": "Verible build. Select a prebuilt one or \"none\" if you have your own build and the binaries are in your PATH",
+          "description": "Bundled Verible build. The empty value auto-detects the platform; select \"none\" to use Verible from PATH in a trusted workspace.",
           "default": "",
           "enum": [
+            "",
             "none",
             "linux-static-arm64",
             "linux-static-x86_64",
+            "macOS-intel",
+            "macOS-legacy",
             "macOS",
             "win64",
             "CentOS-6-archived",
             "CentOS-8-archived",
             "Ubuntu-14-archived",
-            "Ubuntu-19-archived"
+            "Ubuntu-19-archived",
+            "CentOS-6.10-Final-x86_64",
+            "CentOS-8.2.2004-Core-x86_64",
+            "Ubuntu-14.04-trusty-x86_64",
+            "Ubuntu-19.10-eoan-x86_64"
+          ],
+          "scope": "resource",
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Historical alias for CentOS-6-archived.",
+            "Historical alias for CentOS-8-archived.",
+            "Historical alias for Ubuntu-14-archived.",
+            "Historical alias for Ubuntu-19-archived."
           ]
         },
         "systemverilogFormatter.commandLineArguments": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "description": "Additional Verible style flags. Accepts the existing quoted argument string or an array of individual arguments; no shell expansion. Overrides flag-file settings. Requires Workspace Trust.",
+          "default": "",
+          "items": {
+            "type": "string"
+          },
+          "scope": "resource"
+        },
+        "systemverilogFormatter.executablePath": {
           "type": "string",
-          "description": "Additional command-line arguments for the formatter.",
-          "default": ""
+          "default": "",
+          "scope": "resource",
+          "description": "Explicit path to a Verible executable (absolute or relative to the project folder); takes precedence over veribleBuild. Requires Workspace Trust."
+        },
+        "systemverilogFormatter.flagFile": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Path to a shared Verible style flag file, absolute or relative to the project folder. Requires Workspace Trust."
+        },
+        "systemverilogFormatter.timeoutMs": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 100,
+          "maximum": 120000,
+          "scope": "resource",
+          "description": "Maximum time in milliseconds to wait for a formatter invocation."
         }
       }
     }
@@ -90,28 +153,65 @@
     "vscode:prepublish": "npm run development:extension:build",
     "development:extension:build": "tsc -p ./",
     "development:extension:serve": "tsc -watch -p ./",
-    "development:extension:check:lint": "eslint src --ext ts",
+    "development:extension:check:lint": "eslint src",
+    "development:extension:check:test": "npm run development:extension:build && npm run development:extension:check:test:unit && npm run development:extension:check:test:integration",
+    "development:extension:check:test:unit": "mocha --ui tdd \"out/test/unit/**/*.test.js\"",
+    "development:extension:check:test:integration": "vscode-test",
+    "development:extension:check:test:compatibility": "node out/test/runTest.js",
     "production:extension:package": "rds vscode package",
+    "production:extension:package:check": "node scripts/check-vsix.mjs",
+    "production:extension:package:check:installed": "node out/test/runInstalled.js",
     "production:extension:publish": "rds vscode publish",
     "production:extension:publish:marketplace": "rds vscode publish --registry marketplace",
     "production:extension:publish:openvsx": "rds vscode publish --registry openvsx",
-    "verible:install": "rds vendor install",
-    "verible:update": "rds vendor update && node scripts/update-verible-info.mjs"
+    "verible:install": "rds vendor install && node scripts/install-verible-archives.mjs",
+    "verible:update": "rds vendor update && node scripts/install-verible-archives.mjs && node scripts/update-verible-info.mjs"
   },
   "devDependencies": {
-    "@types/glob": "^7.1.1",
-    "@types/mocha": "^7.0.2",
-    "@types/node": "^17.0.23",
-    "@types/vscode": "^1.65.0",
-    "@typescript-eslint/eslint-plugin": "^5.16.0",
-    "@typescript-eslint/parser": "^5.16.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^16.18.0",
+    "@types/vscode": "1.65.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "4.1.1",
-    "eslint": "^8.11.0",
-    "glob": "^14.0.6",
-    "mocha": "^12.0.1",
-    "ovsx": "1.4.0",
-    "reusable-dev-scripts": "0.13.0",
-    "typescript": "^3.8.3",
-    "vscode-test": "^1.3.0"
+    "eslint": "^10.17.0",
+    "jszip": "^3.10.1",
+    "mocha": "^12.0.3",
+    "ovsx": "1.5.0",
+    "reusable-dev-scripts": "0.16.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The bundled formatter is available in Restricted Mode. External executables, custom arguments, project flag files and Git formatting require Workspace Trust.",
+      "restrictedConfigurations": [
+        "systemverilogFormatter.veribleBuild",
+        "systemverilogFormatter.executablePath",
+        "systemverilogFormatter.commandLineArguments",
+        "systemverilogFormatter.flagFile"
+      ]
+    }
+  },
+  "dependencies": {
+    "diff": "^9.0.0"
+  },
+  "overrides": {
+    "@vscode/test-cli": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.18"
+    },
+    "@vscode/vsce": {
+      "minimatch": "11.0.18"
+    },
+    "mocha": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.18"
+    },
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.18"
+    }
   }
 }

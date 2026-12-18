@@ -1,15 +1,30 @@
-import * as assert from 'assert';
+import * as assert from "assert";
+import * as vscode from "vscode";
+import { formattingSmoke } from "../compatibility";
 
-// You can import and use all API from the 'vscode' module
-// as well as import your extension to test it
-import * as vscode from 'vscode';
-// import * as myExtension from '../extension';
+suite("VS Code formatting providers", () => {
+  test("native document formatting is idempotent on an unsaved SystemVerilog buffer", formattingSmoke);
 
-suite('Extension Test Suite', () => {
-	vscode.window.showInformationMessage('Start all tests.');
+  test("native selection formatting leaves a following line unchanged", async () => {
+    const document = await vscode.workspace.openTextDocument({
+      language: "verilog", content: "module m;\n  initial a=1;\n  initial b=2;\nendmodule\n",
+    });
+    const selection = new vscode.Range(1, 0, 2, 0);
+    const changes = await vscode.commands.executeCommand<vscode.TextEdit[]>(
+      "vscode.executeFormatRangeProvider", document.uri, selection, { insertSpaces: true, tabSize: 2 },
+    );
+    assert.ok(changes?.length);
+    const workspaceEdit = new vscode.WorkspaceEdit();
+    workspaceEdit.set(document.uri, changes);
+    assert.ok(await vscode.workspace.applyEdit(workspaceEdit));
+    assert.ok(document.getText().includes("initial a = 1;"));
+    assert.ok(document.getText().includes("initial b=2;"));
+  });
 
-	test('Sample test', () => {
-		assert.equal(-1, [1, 2, 3].indexOf(5));
-		assert.equal(-1, [1, 2, 3].indexOf(0));
-	});
+  test("new commands are registered", async () => {
+    const commands = await vscode.commands.getCommands(true);
+    for (const command of ["formatDocument", "formatSelection", "formatChangedLines", "showFormatterInfo"]) {
+      assert.ok(commands.includes("systemverilog-formatter-vscode." + command));
+    }
+  });
 });
