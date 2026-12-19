@@ -14,7 +14,8 @@ async function main() {
   const session = await mkdtemp(join(base, "installed-smoke-"));
   const harness = join(session, "harness");
   const extensions = join(session, "extensions");
-  const userData = join(session, "user-data");
+  // Keep the macOS IPC socket path below the 103-byte limit even in long CI checkouts.
+  const userData = process.platform === "darwin" ? await mkdtemp("/tmp/svfmt-inst-") : join(session, "user-data");
   const workspace = join(session, "example workspace");
   const gitConfig = join(session, "gitconfig");
   for (const dir of [harness, extensions, userData, workspace]) { await mkdir(dir, { recursive: true }); }
