@@ -33,7 +33,18 @@ jobs:
       - if: runner.os == 'Windows'
         run: npm run development:extension:check:test:compatibility
       - run: npm run production:extension:package
-      - run: npm run production:extension:package:check
+      - if: runner.os != 'Windows'
+        run: npm run production:extension:package:check
+      - name: Check packaged archives with Git for Windows tar
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $gitRoot = Split-Path (Split-Path (Get-Command git).Source)
+          $gitBin = Join-Path $gitRoot 'usr\bin'
+          if (-not (Test-Path (Join-Path $gitBin 'tar.exe'))) { throw 'Git for Windows tar not found' }
+          $env:Path = "$gitBin;$env:Path"
+          tar --version
+          npm run production:extension:package:check
       - if: runner.os == 'Linux'
         run: xvfb-run -a npm run production:extension:package:check:installed
       - if: runner.os != 'Linux'

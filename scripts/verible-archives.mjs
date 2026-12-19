@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 
 // The original 2020 releases contain symlinks for obsolete tool aliases.
 // Keep their official compressed archives pinned, and extract only the exact
@@ -33,8 +33,10 @@ export function verifiedArchiveMembers(root, build, lock) {
   if (!entry || sha256(readFileSync(file)) !== entry.sha256) {
     throw new Error(`Archived Verible download is missing or differs from its lock: ${build.download}`);
   }
-  const readMember = (path) => execFileSync("tar", ["-xOf", file, path.slice(build.directory.length + 1)], {
-    maxBuffer: 16 * 1024 * 1024, windowsHide: true,
+  // GNU tar interprets a drive-letter colon as a remote archive (host:path).
+  // A relative filename with the archive directory as cwd works with GNU and BSD tar.
+  const readMember = (path) => execFileSync("tar", ["-xOf", basename(file), path.slice(build.directory.length + 1)], {
+    cwd: dirname(file), maxBuffer: 16 * 1024 * 1024, windowsHide: true,
   });
   return { binary: readMember(build.binary), license: readMember(build.license) };
 }
